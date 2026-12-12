@@ -9,8 +9,6 @@
   <a href="docs/Kursovaya_gotovaya_Ziganshin.docx">Курсовая работа</a>
 </p>
 
-[![Сайт «Контур» с результатом детекции на демонстрационной фотографии](docs/preview.png)](https://shamil65.github.io/weapon-detection-yolov8/)
-
 ## Быстрый запуск
 
 Понадобятся Python 3 и современный браузер. Модель ONNX и браузерные библиотеки входят в репозиторий.
