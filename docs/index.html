@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172725"><title>Контур · Детекция оружия</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/ort.wasm.min.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="top wrap"><a class="brand" href="./"><i aria-hidden="true"></i>Контур</a>
+<nav><a href="Kursovaya_gotovaya_Ziganshin.docx" download>Курсовая <span>DOCX</span></a><a href="https://github.com/Shamil65/weapon-detection-yolov8">GitHub</a></nav></div></header>
+<main class="wrap"><div class="intro"><div class="eyebrow">Лаборатория компьютерного зрения</div>
+<h1>Детекция оружия<span>.</span></h1><p>Загрузите фотографию, чтобы увидеть найденные объекты и уверенность модели.</p></div>
+<div class="workspace"><section class="viewer" id="drop" aria-label="Просмотр фотографии">
+<div class="viewer-head"><span class="view-title">Область просмотра</span><span id="dimensions"></span></div>
+<div class="stage"><canvas id="canvas" aria-label="Фотография с результатами детекции"></canvas></div>
+<div class="viewer-foot"><span id="filename">Демонстрационное фото</span><label><input id="overlay" type="checkbox" checked> Рамки</label></div></section>
+<aside><div class="controls"><div class="eyebrow">YOLOv8n</div><h2>Проверка фото</h2>
+<label class="upload" for="file">Выбрать фотографию<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<p class="hint">JPG, PNG или WebP до 15 МБ. Можно перетащить в область просмотра.</p>
+<div class="slider-label"><label for="threshold">Порог уверенности</label><output id="percent" for="threshold">20%</output></div>
+<input id="threshold" type="range" min="5" max="95" step="1" value="20">
+<button id="detect" disabled>Запустить детекцию</button>
+<button class="link" id="example">Открыть пример</button></div>
+<section class="results" aria-live="polite"><div class="result-head"><h2>Результат</h2><span id="count"></span></div><p id="status">Загрузка примера…</p><ul id="labels"></ul></section></aside>
+</div></main><footer class="wrap"><span>Зиганшин Ш. Э. · УГНТУ · 2026</span><span>Обработка на вашем устройстве</span></footer>
+</body></html>
