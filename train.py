@@ -40,18 +40,22 @@ def main():
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--device", default=None, help="cpu или номер GPU")
     parser.add_argument("--initial", default="yolov8n.pt")
+    parser.add_argument("--freeze", type=int, default=0, help="Число начальных замороженных слоёв")
+    parser.add_argument("--export-imgsz", type=int, default=None)
     parser.add_argument("--project", type=Path, default=Path("runs"))
     args = parser.parse_args()
-    if args.imgsz < 32 or args.imgsz % 32:
-        parser.error("--imgsz должен быть положительным числом, кратным 32")
+    export_size = args.export_imgsz or args.imgsz
+    if any(size < 32 or size % 32 for size in (args.imgsz, export_size)):
+        parser.error("Размеры изображения должны быть положительными и кратными 32")
     model = YOLO(args.initial)
     with TemporaryDirectory() as directory:
         config = Path(directory) / "data.yaml"
         local_config(args.data.resolve(), config)
         model.train(data=str(config), epochs=args.epochs, batch=args.batch, imgsz=args.imgsz,
-                    device=args.device, workers=0, seed=0, project=str(args.project.resolve()),
+                    device=args.device, workers=0, seed=0, freeze=args.freeze,
+                    project=str(args.project.resolve()),
                     name="coursework", exist_ok=False)
-    onnx = export(model.trainer.best, args.imgsz)
+    onnx = export(model.trainer.best, export_size)
     print(f'Запуск сайта: python serve.py --model "{onnx}"')
 
 

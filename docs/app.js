@@ -96,7 +96,7 @@ function setRunning(value) {
   if (running) progress.removeAttribute("value");
 }
 
-async function selectPhoto(file) {
+async function selectPhoto(file, runAnalysis = false) {
   const token = ++generation;
   if (running && worker) {
     worker.terminate();
@@ -114,7 +114,7 @@ async function selectPhoto(file) {
       throw new Error("Выберите JPG, PNG или WebP размером до 15 МБ.");
     }
     const photo = new Image();
-    photo.src = file ? (url = URL.createObjectURL(file)) : "example.jpg";
+    photo.src = file ? (url = URL.createObjectURL(file)) : "example.jpg?v=3";
     await photo.decode();
     if (token !== generation) return;
     if (photo.naturalWidth * photo.naturalHeight > 40000000) throw new Error("Выберите фото до 40 мегапикселей.");
@@ -125,6 +125,7 @@ async function selectPhoto(file) {
     byId("dimensions").textContent = photo.naturalWidth + " × " + photo.naturalHeight;
     resetResult("Фото готово к проверке.");
     setRunning(false);
+    if (runAnalysis) detect();
   } catch (error) {
     if (token === generation) {
       resetResult(error.name === "EncodingError" ? "Не удалось прочитать изображение." : error.message);
@@ -142,8 +143,9 @@ function showError(error) {
 
 function getWorker() {
   if (!worker) {
-    worker = new Worker("detector-worker.js");
-    worker.onmessage = ({data}) => {
+    const detector = new Worker("detector-worker.js?v=3");
+    worker = detector;
+    detector.onmessage = ({data}) => {
       if (data.request !== generation) return;
       if (data.error) {
         showError(data.error);
@@ -156,8 +158,9 @@ function getWorker() {
         progress.value = data.progress;
       }
     };
-    worker.onerror = event => {
-      worker.terminate();
+    detector.onerror = event => {
+      if (worker !== detector) return;
+      detector.terminate();
       worker = null;
       showError(event.message);
     };
@@ -190,7 +193,7 @@ byId("file").onchange = event => {
   if (file) selectPhoto(file);
   event.target.value = "";
 };
-byId("example").onclick = () => selectPhoto(null);
+byId("example").onclick = () => selectPhoto(null, true);
 detectButton.onclick = detect;
 byId("overlay").onchange = showResults;
 threshold.oninput = showResults;
@@ -214,4 +217,4 @@ drop.ondrop = event => {
   drop.classList.remove("drag");
   if (event.dataTransfer.files[0]) selectPhoto(event.dataTransfer.files[0]);
 };
-selectPhoto(null);
+selectPhoto(null, true);

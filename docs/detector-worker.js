@@ -9,10 +9,10 @@ let loading;
 function getEngine() {
   if (!loading) {
     loading = (async () => {
-      const response = await fetch("model/model.json");
+      const response = await fetch("model/model.json?v=3");
       if (!response.ok) throw new Error("Описание модели недоступно");
       const {size, classes} = await response.json();
-      const session = await ort.InferenceSession.create("model/model.onnx", {
+      const session = await ort.InferenceSession.create("model/model.onnx?v=3", {
         executionProviders: ["wasm"],
       });
       return {session, size, classes};
