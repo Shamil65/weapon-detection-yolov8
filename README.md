@@ -3,7 +3,6 @@
 <p align="center">Учебный проект по компьютерной графике с YOLOv8n. Фотографии обрабатываются прямо в браузере.</p>
 
 <p align="center">
-  <a href="https://shamil65.github.io/weapon-detection-yolov8/"><strong>Открыть демо</strong></a> ·
   <a href="#быстрый-запуск">Быстрый запуск</a> ·
   <a href="#обучение-yolov8n">Обучение</a> ·
   <a href="docs/Kursovaya_gotovaya_Ziganshin.docx">Курсовая работа</a>
@@ -94,7 +93,7 @@ python train.py --data datasets/roboflow-full/data.yaml --initial runs/roboflow-
 
 | Путь | Назначение |
 |---|---|
-| `docs/` | Сайт, курсовая и ресурсы для GitHub Pages |
+| `docs/` | Веб-интерфейс для локального запуска, модель и курсовая работа |
 | `docs/model/` | Веса ONNX и параметры демонстрационной модели |
 | `docs/detector-worker.js` | Подготовка кадра, запуск модели и обработка фрагментов в браузере |
 | `serve.py` | Локальный запуск сайта |
